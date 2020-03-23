@@ -1,0 +1,4 @@
+# Usage Help
+View the child pages below to review the usage help for each version of embysweeper.  In general, command line options should remain stable and predictable within each major release (1.x, 2.x, etc.).  This means within a major release, you shouldn't have to change your command line options.  **Of course, always run the delete action in dry run mode before letting this tool loose to delete your items!  Especially when you upgrade/downgrade.  When an item is deleted, it is not reversable.**
+
+When upgrading/downgrading a major release, be sure you check the usage help as command line options, formats, etc. can change as new features are added, etc.  **Run in dry run mode always before enabling the delete action!**
