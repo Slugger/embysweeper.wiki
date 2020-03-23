@@ -1,2 +1,3 @@
-* [Usage Help](https://github.com/Slugger/embysweeper/wiki/Usage-Help)</li>
-  * [v1.x](https://github.com/Slugger/embysweeper/wiki/v1.x)</li>
+* [Usage Help](https://github.com/Slugger/embysweeper/wiki/Usage-Help)
+  * [v1.x](https://github.com/Slugger/embysweeper/wiki/v1.x)
+  * [v2.x](https://github.com/Slugger/embysweeper/wiki/v2.x)
