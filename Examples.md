@@ -41,3 +41,9 @@ If you ask for help and are asked to capture more verbose logging of the app its
 docker run --rm slugger/embysweeper:2.0.0 -s 192.168.1.2 -u admin -p password --ignore-fav-series --filter IsPlayed=true --filter IsFavorite=false -i TV -e Kid1 -l debug --lib-log-level debug delete
 ```
 If you're asked to capture the raw api calls, then use the `--lib-log-level debug` option.  Never go above `debug` unless explicitly asked to do so.  **WARNING:** When capturing the raw api calls, your id & password will be captured in the raw http output that is logged.  Be careful of this if you post your logs to a public forum (i.e. the Emby forums).
+
+## Audit a file
+```
+docker run --rm slugger/embysweeper:2.0.0 -s 192.168.1.2 -u admin -p password --ignore-fav-series --filter IsPlayed=true --filter IsFavorite=false -i TV -e Kid1 audit -f /some/media/episode.mkv
+```
+The audit command will take the given file and apply all of your filters to it one by one until it determines which filter is preventing it from being deleted.  Use this action to investigate a file when you think it should be deleted, but it isn't.
