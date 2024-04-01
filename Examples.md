@@ -9,6 +9,17 @@ docker run --rm slugger/embysweeper:2.0.0 -s 192.168.1.2 -u admin -p password --
 ```
 _By default the delete command only prints, doesn't actually delete (dry run mode by default).  To actually perform the delete, you must add the `-d` option **after** the delete command in the above example._
 
+## Keep at most 5 airings of Jimmy Kimmel Live
+```
+docker run --rm slugger/embysweeper:2.1.0 -s 192.168.1.2 -u admin -p password -i TV --filter NameStartsWith="Jimmy Kimmel Live" --filter IsFolder=false -e Kid1 --min-age-days 0 keep -k 5
+```
+Keeps the 5 most recently added episodes of Jimmy Kimmel Live, deleting all other ones.  When deleting, oldest items are deleted first until the keep
+count (-k 5) is achieved.  Setting the `--min-age-days` will only delete items that are at least that many days old.  This age filter is applied after
+the keep count filter.  So if you have 10 episodes and want to keep 5, the 5 oldest ones are selected for deletion but if none of them are older than
+min days then nothing is deleted.  In this example, I set age to zero days which means the five newest episodes are kept and everything else is always
+deleted.
+**The keep command is new in version 2.1.0.**
+
 ## Only consider items in the TV library for deletion, ignore every other library
 ```
 docker run --rm slugger/embysweeper:2.0.0 -s 192.168.1.2 -u admin -p password --ignore-fav-series --filter IsPlayed=true --filter IsFavorite=false -i TV -e Kid1 delete
