@@ -18,12 +18,22 @@ count (-k 5) is achieved.  Setting the `--min-age-days` will only delete items t
 the keep count filter.  So if you have 10 episodes and want to keep 5, the 5 oldest ones are selected for deletion but if none of them are older than
 min days then nothing is deleted.  In this example, I set age to zero days which means the five newest episodes are kept and everything else is always
 deleted.
+
 **The keep command is new in version 2.1.0.**
+
+## Ignore episodes if series is tagged ##
+```
+docker run --rm slugger/embysweeper:2.1.0 -s 192.168.1.2 -u admin -p password -i TV --ignore-series-tag MyTag --filter IsPlayed=true -e Kid1 delete
+```
+Delete all episodes in the TV library that have been watched at least 7 days ago.  Do not delete episodes if their series has the MyTag tag applied to it.
+
+**The --ignore-series-tag option is new in version 2.1.0.**
 
 ## Only consider items in the TV library for deletion, ignore every other library
 ```
 docker run --rm slugger/embysweeper:2.0.0 -s 192.168.1.2 -u admin -p password --ignore-fav-series --filter IsPlayed=true --filter IsFavorite=false -i TV -e Kid1 delete
 ```
+
 ## You must include or exclude libraries
 ```
 run --rm slugger/embysweeper:2.0.0 -s 192.168.1.2 -u admin -p password --ignore-fav-series --filter IsPlayed=true --filter IsFavorite=false delete
